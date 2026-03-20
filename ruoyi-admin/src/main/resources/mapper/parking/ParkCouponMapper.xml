@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.parking.mapper.ParkCouponMapper">
+    
+    <resultMap type="ParkCoupon" id="ParkCouponResult">
+        <result property="couponId"    column="coupon_id"    />
+        <result property="plateNumber"    column="plate_number"    />
+        <result property="couponType"    column="coupon_type"    />
+        <result property="deductValue"    column="deduct_value"    />
+        <result property="isUsed"    column="is_used"    />
+        <result property="validEndTime"    column="valid_end_time"    />
+        <result property="usedTime"    column="used_time"    />
+        <result property="orderId"    column="order_id"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectParkCouponVo">
+        select coupon_id, plate_number, coupon_type, deduct_value, is_used, valid_end_time, used_time, order_id, create_by, create_time, remark from park_coupon
+    </sql>
+
+    <select id="selectParkCouponList" parameterType="ParkCoupon" resultMap="ParkCouponResult">
+        <include refid="selectParkCouponVo"/>
+        <where>  
+            <if test="plateNumber != null  and plateNumber != ''"> and plate_number = #{plateNumber}</if>
+            <if test="couponType != null  and couponType != ''"> and coupon_type = #{couponType}</if>
+            <if test="deductValue != null "> and deduct_value = #{deductValue}</if>
+            <if test="isUsed != null  and isUsed != ''"> and is_used = #{isUsed}</if>
+            <if test="validEndTime != null "> and valid_end_time = #{validEndTime}</if>
+            <if test="usedTime != null "> and used_time = #{usedTime}</if>
+            <if test="orderId != null "> and order_id = #{orderId}</if>
+        </where>
+    </select>
+    
+    <select id="selectParkCouponByCouponId" parameterType="Long" resultMap="ParkCouponResult">
+        <include refid="selectParkCouponVo"/>
+        where coupon_id = #{couponId}
+    </select>
+
+    <insert id="insertParkCoupon" parameterType="ParkCoupon" useGeneratedKeys="true" keyProperty="couponId">
+        insert into park_coupon
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="plateNumber != null and plateNumber != ''">plate_number,</if>
+            <if test="couponType != null and couponType != ''">coupon_type,</if>
+            <if test="deductValue != null">deduct_value,</if>
+            <if test="isUsed != null">is_used,</if>
+            <if test="validEndTime != null">valid_end_time,</if>
+            <if test="usedTime != null">used_time,</if>
+            <if test="orderId != null">order_id,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="plateNumber != null and plateNumber != ''">#{plateNumber},</if>
+            <if test="couponType != null and couponType != ''">#{couponType},</if>
+            <if test="deductValue != null">#{deductValue},</if>
+            <if test="isUsed != null">#{isUsed},</if>
+            <if test="validEndTime != null">#{validEndTime},</if>
+            <if test="usedTime != null">#{usedTime},</if>
+            <if test="orderId != null">#{orderId},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateParkCoupon" parameterType="ParkCoupon">
+        update park_coupon
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="plateNumber != null and plateNumber != ''">plate_number = #{plateNumber},</if>
+            <if test="couponType != null and couponType != ''">coupon_type = #{couponType},</if>
+            <if test="deductValue != null">deduct_value = #{deductValue},</if>
+            <if test="isUsed != null">is_used = #{isUsed},</if>
+            <if test="validEndTime != null">valid_end_time = #{validEndTime},</if>
+            <if test="usedTime != null">used_time = #{usedTime},</if>
+            <if test="orderId != null">order_id = #{orderId},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where coupon_id = #{couponId}
+    </update>
+
+    <delete id="deleteParkCouponByCouponId" parameterType="Long">
+        delete from park_coupon where coupon_id = #{couponId}
+    </delete>
+
+    <delete id="deleteParkCouponByCouponIds" parameterType="String">
+        delete from park_coupon where coupon_id in 
+        <foreach item="couponId" collection="array" open="(" separator="," close=")">
+            #{couponId}
+        </foreach>
+    </delete>
+</mapper>

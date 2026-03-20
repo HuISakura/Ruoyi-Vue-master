@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.parking.mapper.ParkScheduleMapper">
+    
+    <resultMap type="ParkSchedule" id="ParkScheduleResult">
+        <result property="scheduleId"    column="schedule_id"    />
+        <result property="staffId"    column="staff_id"    />
+        <result property="boothId"    column="booth_id"    />
+        <result property="shiftId"    column="shift_id"    />
+        <result property="workDate"    column="work_date"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectParkScheduleVo">
+        select schedule_id, staff_id, booth_id, shift_id, work_date, create_by, create_time, update_by, update_time, remark from park_schedule
+    </sql>
+
+    <select id="selectParkScheduleList" parameterType="ParkSchedule" resultMap="ParkScheduleResult">
+        <include refid="selectParkScheduleVo"/>
+        <where>  
+            <if test="staffId != null "> and staff_id = #{staffId}</if>
+            <if test="boothId != null "> and booth_id = #{boothId}</if>
+            <if test="shiftId != null "> and shift_id = #{shiftId}</if>
+            <if test="workDate != null "> and work_date = #{workDate}</if>
+        </where>
+    </select>
+    
+    <select id="selectParkScheduleByScheduleId" parameterType="Long" resultMap="ParkScheduleResult">
+        <include refid="selectParkScheduleVo"/>
+        where schedule_id = #{scheduleId}
+    </select>
+
+    <insert id="insertParkSchedule" parameterType="ParkSchedule" useGeneratedKeys="true" keyProperty="scheduleId">
+        insert into park_schedule
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="staffId != null">staff_id,</if>
+            <if test="boothId != null">booth_id,</if>
+            <if test="shiftId != null">shift_id,</if>
+            <if test="workDate != null">work_date,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="staffId != null">#{staffId},</if>
+            <if test="boothId != null">#{boothId},</if>
+            <if test="shiftId != null">#{shiftId},</if>
+            <if test="workDate != null">#{workDate},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateParkSchedule" parameterType="ParkSchedule">
+        update park_schedule
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="staffId != null">staff_id = #{staffId},</if>
+            <if test="boothId != null">booth_id = #{boothId},</if>
+            <if test="shiftId != null">shift_id = #{shiftId},</if>
+            <if test="workDate != null">work_date = #{workDate},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where schedule_id = #{scheduleId}
+    </update>
+
+    <delete id="deleteParkScheduleByScheduleId" parameterType="Long">
+        delete from park_schedule where schedule_id = #{scheduleId}
+    </delete>
+
+    <delete id="deleteParkScheduleByScheduleIds" parameterType="String">
+        delete from park_schedule where schedule_id in 
+        <foreach item="scheduleId" collection="array" open="(" separator="," close=")">
+            #{scheduleId}
+        </foreach>
+    </delete>
+</mapper>

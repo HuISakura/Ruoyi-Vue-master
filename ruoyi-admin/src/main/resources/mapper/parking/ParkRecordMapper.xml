@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.parking.mapper.ParkRecordMapper">
+    
+    <resultMap type="ParkRecord" id="ParkRecordResult">
+        <result property="recordId"    column="record_id"    />
+        <result property="licensePlate"    column="license_plate"    />
+        <result property="entryTime"    column="entry_time"    />
+        <result property="entryImage"    column="entry_image"    />
+        <result property="exitTime"    column="exit_time"    />
+        <result property="exitImage"    column="exit_image"    />
+        <result property="recordStatus"    column="record_status"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectParkRecordVo">
+        select record_id, license_plate, entry_time, entry_image, exit_time, exit_image, record_status, create_by, create_time, update_by, update_time, remark from park_record
+    </sql>
+
+    <select id="selectParkRecordList" parameterType="ParkRecord" resultMap="ParkRecordResult">
+        <include refid="selectParkRecordVo"/>
+        <where>  
+            <if test="licensePlate != null  and licensePlate != ''"> and license_plate = #{licensePlate}</if>
+            <if test="entryTime != null "> and entry_time = #{entryTime}</if>
+            <if test="entryImage != null  and entryImage != ''"> and entry_image = #{entryImage}</if>
+            <if test="exitTime != null "> and exit_time = #{exitTime}</if>
+            <if test="exitImage != null  and exitImage != ''"> and exit_image = #{exitImage}</if>
+            <if test="recordStatus != null  and recordStatus != ''"> and record_status = #{recordStatus}</if>
+        </where>
+    </select>
+    
+    <select id="selectParkRecordByRecordId" parameterType="Long" resultMap="ParkRecordResult">
+        <include refid="selectParkRecordVo"/>
+        where record_id = #{recordId}
+    </select>
+
+    <insert id="insertParkRecord" parameterType="ParkRecord" useGeneratedKeys="true" keyProperty="recordId">
+        insert into park_record
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="licensePlate != null and licensePlate != ''">license_plate,</if>
+            <if test="entryTime != null">entry_time,</if>
+            <if test="entryImage != null">entry_image,</if>
+            <if test="exitTime != null">exit_time,</if>
+            <if test="exitImage != null">exit_image,</if>
+            <if test="recordStatus != null">record_status,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="licensePlate != null and licensePlate != ''">#{licensePlate},</if>
+            <if test="entryTime != null">#{entryTime},</if>
+            <if test="entryImage != null">#{entryImage},</if>
+            <if test="exitTime != null">#{exitTime},</if>
+            <if test="exitImage != null">#{exitImage},</if>
+            <if test="recordStatus != null">#{recordStatus},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateParkRecord" parameterType="ParkRecord">
+        update park_record
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="licensePlate != null and licensePlate != ''">license_plate = #{licensePlate},</if>
+            <if test="entryTime != null">entry_time = #{entryTime},</if>
+            <if test="entryImage != null">entry_image = #{entryImage},</if>
+            <if test="exitTime != null">exit_time = #{exitTime},</if>
+            <if test="exitImage != null">exit_image = #{exitImage},</if>
+            <if test="recordStatus != null">record_status = #{recordStatus},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where record_id = #{recordId}
+    </update>
+
+    <delete id="deleteParkRecordByRecordId" parameterType="Long">
+        delete from park_record where record_id = #{recordId}
+    </delete>
+
+    <delete id="deleteParkRecordByRecordIds" parameterType="String">
+        delete from park_record where record_id in 
+        <foreach item="recordId" collection="array" open="(" separator="," close=")">
+            #{recordId}
+        </foreach>
+    </delete>
+</mapper>

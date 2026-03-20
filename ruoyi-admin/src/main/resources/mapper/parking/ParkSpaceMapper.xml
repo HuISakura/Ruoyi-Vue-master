@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.parking.mapper.ParkSpaceMapper">
+    
+    <resultMap type="ParkSpace" id="ParkSpaceResult">
+        <result property="spaceId"    column="space_id"    />
+        <result property="areaId"    column="area_id"    />
+        <result property="spaceNo"    column="space_no"    />
+        <result property="spaceType"    column="space_type"    />
+        <result property="spaceStatus"    column="space_status"    />
+        <result property="delFlag"    column="del_flag"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectParkSpaceVo">
+        select space_id, area_id, space_no, space_type, space_status, del_flag, create_by, create_time, update_by, update_time, remark from park_space
+    </sql>
+
+    <select id="selectParkSpaceList" parameterType="ParkSpace" resultMap="ParkSpaceResult">
+        <include refid="selectParkSpaceVo"/>
+        <where>  
+            <if test="areaId != null "> and area_id = #{areaId}</if>
+            <if test="spaceNo != null  and spaceNo != ''"> and space_no = #{spaceNo}</if>
+            <if test="spaceType != null  and spaceType != ''"> and space_type = #{spaceType}</if>
+            <if test="spaceStatus != null  and spaceStatus != ''"> and space_status = #{spaceStatus}</if>
+        </where>
+    </select>
+    
+    <select id="selectParkSpaceBySpaceId" parameterType="Long" resultMap="ParkSpaceResult">
+        <include refid="selectParkSpaceVo"/>
+        where space_id = #{spaceId}
+    </select>
+
+    <insert id="insertParkSpace" parameterType="ParkSpace" useGeneratedKeys="true" keyProperty="spaceId">
+        insert into park_space
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="areaId != null">area_id,</if>
+            <if test="spaceNo != null and spaceNo != ''">space_no,</if>
+            <if test="spaceType != null">space_type,</if>
+            <if test="spaceStatus != null">space_status,</if>
+            <if test="delFlag != null">del_flag,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="areaId != null">#{areaId},</if>
+            <if test="spaceNo != null and spaceNo != ''">#{spaceNo},</if>
+            <if test="spaceType != null">#{spaceType},</if>
+            <if test="spaceStatus != null">#{spaceStatus},</if>
+            <if test="delFlag != null">#{delFlag},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateParkSpace" parameterType="ParkSpace">
+        update park_space
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="areaId != null">area_id = #{areaId},</if>
+            <if test="spaceNo != null and spaceNo != ''">space_no = #{spaceNo},</if>
+            <if test="spaceType != null">space_type = #{spaceType},</if>
+            <if test="spaceStatus != null">space_status = #{spaceStatus},</if>
+            <if test="delFlag != null">del_flag = #{delFlag},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where space_id = #{spaceId}
+    </update>
+
+    <delete id="deleteParkSpaceBySpaceId" parameterType="Long">
+        delete from park_space where space_id = #{spaceId}
+    </delete>
+
+    <delete id="deleteParkSpaceBySpaceIds" parameterType="String">
+        delete from park_space where space_id in 
+        <foreach item="spaceId" collection="array" open="(" separator="," close=")">
+            #{spaceId}
+        </foreach>
+    </delete>
+</mapper>

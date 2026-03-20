@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.parking.mapper.ParkBoothMapper">
+    
+    <resultMap type="ParkBooth" id="ParkBoothResult">
+        <result property="boothId"    column="booth_id"    />
+        <result property="boothName"    column="booth_name"    />
+        <result property="status"    column="status"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectParkBoothVo">
+        select booth_id, booth_name, status, create_by, create_time, update_by, update_time, remark from park_booth
+    </sql>
+
+    <select id="selectParkBoothList" parameterType="ParkBooth" resultMap="ParkBoothResult">
+        <include refid="selectParkBoothVo"/>
+        <where>  
+            <if test="boothName != null  and boothName != ''"> and booth_name like concat('%', #{boothName}, '%')</if>
+            <if test="status != null  and status != ''"> and status = #{status}</if>
+        </where>
+    </select>
+    
+    <select id="selectParkBoothByBoothId" parameterType="Long" resultMap="ParkBoothResult">
+        <include refid="selectParkBoothVo"/>
+        where booth_id = #{boothId}
+    </select>
+
+    <insert id="insertParkBooth" parameterType="ParkBooth" useGeneratedKeys="true" keyProperty="boothId">
+        insert into park_booth
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="boothName != null and boothName != ''">booth_name,</if>
+            <if test="status != null">status,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="boothName != null and boothName != ''">#{boothName},</if>
+            <if test="status != null">#{status},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateParkBooth" parameterType="ParkBooth">
+        update park_booth
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="boothName != null and boothName != ''">booth_name = #{boothName},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where booth_id = #{boothId}
+    </update>
+
+    <delete id="deleteParkBoothByBoothId" parameterType="Long">
+        delete from park_booth where booth_id = #{boothId}
+    </delete>
+
+    <delete id="deleteParkBoothByBoothIds" parameterType="String">
+        delete from park_booth where booth_id in 
+        <foreach item="boothId" collection="array" open="(" separator="," close=")">
+            #{boothId}
+        </foreach>
+    </delete>
+</mapper>

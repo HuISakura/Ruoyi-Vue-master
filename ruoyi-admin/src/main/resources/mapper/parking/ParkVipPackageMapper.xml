@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.parking.mapper.ParkVipPackageMapper">
+    
+    <resultMap type="ParkVipPackage" id="ParkVipPackageResult">
+        <result property="packageId"    column="package_id"    />
+        <result property="packageName"    column="package_name"    />
+        <result property="price"    column="price"    />
+        <result property="durationDays"    column="duration_days"    />
+        <result property="status"    column="status"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectParkVipPackageVo">
+        select package_id, package_name, price, duration_days, status, create_by, create_time, update_by, update_time, remark from park_vip_package
+    </sql>
+
+    <select id="selectParkVipPackageList" parameterType="ParkVipPackage" resultMap="ParkVipPackageResult">
+        <include refid="selectParkVipPackageVo"/>
+        <where>  
+            <if test="packageName != null  and packageName != ''"> and package_name like concat('%', #{packageName}, '%')</if>
+            <if test="price != null "> and price = #{price}</if>
+            <if test="durationDays != null "> and duration_days = #{durationDays}</if>
+            <if test="status != null  and status != ''"> and status = #{status}</if>
+        </where>
+    </select>
+    
+    <select id="selectParkVipPackageByPackageId" parameterType="Long" resultMap="ParkVipPackageResult">
+        <include refid="selectParkVipPackageVo"/>
+        where package_id = #{packageId}
+    </select>
+
+    <insert id="insertParkVipPackage" parameterType="ParkVipPackage" useGeneratedKeys="true" keyProperty="packageId">
+        insert into park_vip_package
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="packageName != null and packageName != ''">package_name,</if>
+            <if test="price != null">price,</if>
+            <if test="durationDays != null">duration_days,</if>
+            <if test="status != null">status,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="packageName != null and packageName != ''">#{packageName},</if>
+            <if test="price != null">#{price},</if>
+            <if test="durationDays != null">#{durationDays},</if>
+            <if test="status != null">#{status},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateParkVipPackage" parameterType="ParkVipPackage">
+        update park_vip_package
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="packageName != null and packageName != ''">package_name = #{packageName},</if>
+            <if test="price != null">price = #{price},</if>
+            <if test="durationDays != null">duration_days = #{durationDays},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where package_id = #{packageId}
+    </update>
+
+    <delete id="deleteParkVipPackageByPackageId" parameterType="Long">
+        delete from park_vip_package where package_id = #{packageId}
+    </delete>
+
+    <delete id="deleteParkVipPackageByPackageIds" parameterType="String">
+        delete from park_vip_package where package_id in 
+        <foreach item="packageId" collection="array" open="(" separator="," close=")">
+            #{packageId}
+        </foreach>
+    </delete>
+</mapper>

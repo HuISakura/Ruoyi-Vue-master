@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.parking.mapper.ParkOrderMapper">
+    
+    <resultMap type="ParkOrder" id="ParkOrderResult">
+        <result property="orderId"    column="order_id"    />
+        <result property="orderNo"    column="order_no"    />
+        <result property="recordId"    column="record_id"    />
+        <result property="licensePlate"    column="license_plate"    />
+        <result property="payableAmount"    column="payable_amount"    />
+        <result property="paidAmount"    column="paid_amount"    />
+        <result property="payStatus"    column="pay_status"    />
+        <result property="payMethod"    column="pay_method"    />
+        <result property="payTime"    column="pay_time"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectParkOrderVo">
+        select order_id, order_no, record_id, license_plate, payable_amount, paid_amount, pay_status, pay_method, pay_time, create_by, create_time, update_by, update_time, remark from park_order
+    </sql>
+
+    <select id="selectParkOrderList" parameterType="ParkOrder" resultMap="ParkOrderResult">
+        <include refid="selectParkOrderVo"/>
+        <where>  
+            <if test="orderNo != null  and orderNo != ''"> and order_no = #{orderNo}</if>
+            <if test="recordId != null "> and record_id = #{recordId}</if>
+            <if test="licensePlate != null  and licensePlate != ''"> and license_plate = #{licensePlate}</if>
+            <if test="payableAmount != null "> and payable_amount = #{payableAmount}</if>
+            <if test="paidAmount != null "> and paid_amount = #{paidAmount}</if>
+            <if test="payStatus != null  and payStatus != ''"> and pay_status = #{payStatus}</if>
+            <if test="payMethod != null  and payMethod != ''"> and pay_method = #{payMethod}</if>
+            <if test="payTime != null "> and pay_time = #{payTime}</if>
+        </where>
+    </select>
+    
+    <select id="selectParkOrderByOrderId" parameterType="Long" resultMap="ParkOrderResult">
+        <include refid="selectParkOrderVo"/>
+        where order_id = #{orderId}
+    </select>
+
+    <insert id="insertParkOrder" parameterType="ParkOrder" useGeneratedKeys="true" keyProperty="orderId">
+        insert into park_order
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="orderNo != null and orderNo != ''">order_no,</if>
+            <if test="recordId != null">record_id,</if>
+            <if test="licensePlate != null and licensePlate != ''">license_plate,</if>
+            <if test="payableAmount != null">payable_amount,</if>
+            <if test="paidAmount != null">paid_amount,</if>
+            <if test="payStatus != null">pay_status,</if>
+            <if test="payMethod != null">pay_method,</if>
+            <if test="payTime != null">pay_time,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="orderNo != null and orderNo != ''">#{orderNo},</if>
+            <if test="recordId != null">#{recordId},</if>
+            <if test="licensePlate != null and licensePlate != ''">#{licensePlate},</if>
+            <if test="payableAmount != null">#{payableAmount},</if>
+            <if test="paidAmount != null">#{paidAmount},</if>
+            <if test="payStatus != null">#{payStatus},</if>
+            <if test="payMethod != null">#{payMethod},</if>
+            <if test="payTime != null">#{payTime},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateParkOrder" parameterType="ParkOrder">
+        update park_order
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="orderNo != null and orderNo != ''">order_no = #{orderNo},</if>
+            <if test="recordId != null">record_id = #{recordId},</if>
+            <if test="licensePlate != null and licensePlate != ''">license_plate = #{licensePlate},</if>
+            <if test="payableAmount != null">payable_amount = #{payableAmount},</if>
+            <if test="paidAmount != null">paid_amount = #{paidAmount},</if>
+            <if test="payStatus != null">pay_status = #{payStatus},</if>
+            <if test="payMethod != null">pay_method = #{payMethod},</if>
+            <if test="payTime != null">pay_time = #{payTime},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where order_id = #{orderId}
+    </update>
+
+    <delete id="deleteParkOrderByOrderId" parameterType="Long">
+        delete from park_order where order_id = #{orderId}
+    </delete>
+
+    <delete id="deleteParkOrderByOrderIds" parameterType="String">
+        delete from park_order where order_id in 
+        <foreach item="orderId" collection="array" open="(" separator="," close=")">
+            #{orderId}
+        </foreach>
+    </delete>
+</mapper>

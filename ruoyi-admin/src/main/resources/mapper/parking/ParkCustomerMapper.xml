@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.parking.mapper.ParkCustomerMapper">
+    
+    <resultMap type="ParkCustomer" id="ParkCustomerResult">
+        <result property="customerId"    column="customer_id"    />
+        <result property="customerName"    column="customer_name"    />
+        <result property="phone"    column="phone"    />
+        <result property="password"    column="password"    />
+        <result property="wechatOpenid"    column="wechat_openid"    />
+        <result property="balance"    column="balance"    />
+        <result property="status"    column="status"    />
+        <result property="registerTime"    column="register_time"    />
+        <result property="lastLoginTime"    column="last_login_time"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectParkCustomerVo">
+        select customer_id, customer_name, phone, password, wechat_openid, balance, status, register_time, last_login_time, remark from park_customer
+    </sql>
+
+    <select id="selectParkCustomerList" parameterType="ParkCustomer" resultMap="ParkCustomerResult">
+        <include refid="selectParkCustomerVo"/>
+        <where>  
+            <if test="customerName != null  and customerName != ''"> and customer_name like concat('%', #{customerName}, '%')</if>
+            <if test="phone != null  and phone != ''"> and phone = #{phone}</if>
+            <if test="password != null  and password != ''"> and password = #{password}</if>
+            <if test="wechatOpenid != null  and wechatOpenid != ''"> and wechat_openid = #{wechatOpenid}</if>
+            <if test="balance != null "> and balance = #{balance}</if>
+            <if test="status != null  and status != ''"> and status = #{status}</if>
+            <if test="registerTime != null "> and register_time = #{registerTime}</if>
+            <if test="lastLoginTime != null "> and last_login_time = #{lastLoginTime}</if>
+        </where>
+    </select>
+    
+    <select id="selectParkCustomerByCustomerId" parameterType="Long" resultMap="ParkCustomerResult">
+        <include refid="selectParkCustomerVo"/>
+        where customer_id = #{customerId}
+    </select>
+
+    <insert id="insertParkCustomer" parameterType="ParkCustomer" useGeneratedKeys="true" keyProperty="customerId">
+        insert into park_customer
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="customerName != null">customer_name,</if>
+            <if test="phone != null and phone != ''">phone,</if>
+            <if test="password != null">password,</if>
+            <if test="wechatOpenid != null">wechat_openid,</if>
+            <if test="balance != null">balance,</if>
+            <if test="status != null">status,</if>
+            <if test="registerTime != null">register_time,</if>
+            <if test="lastLoginTime != null">last_login_time,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="customerName != null">#{customerName},</if>
+            <if test="phone != null and phone != ''">#{phone},</if>
+            <if test="password != null">#{password},</if>
+            <if test="wechatOpenid != null">#{wechatOpenid},</if>
+            <if test="balance != null">#{balance},</if>
+            <if test="status != null">#{status},</if>
+            <if test="registerTime != null">#{registerTime},</if>
+            <if test="lastLoginTime != null">#{lastLoginTime},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateParkCustomer" parameterType="ParkCustomer">
+        update park_customer
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="customerName != null">customer_name = #{customerName},</if>
+            <if test="phone != null and phone != ''">phone = #{phone},</if>
+            <if test="password != null">password = #{password},</if>
+            <if test="wechatOpenid != null">wechat_openid = #{wechatOpenid},</if>
+            <if test="balance != null">balance = #{balance},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="registerTime != null">register_time = #{registerTime},</if>
+            <if test="lastLoginTime != null">last_login_time = #{lastLoginTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where customer_id = #{customerId}
+    </update>
+
+    <delete id="deleteParkCustomerByCustomerId" parameterType="Long">
+        delete from park_customer where customer_id = #{customerId}
+    </delete>
+
+    <delete id="deleteParkCustomerByCustomerIds" parameterType="String">
+        delete from park_customer where customer_id in 
+        <foreach item="customerId" collection="array" open="(" separator="," close=")">
+            #{customerId}
+        </foreach>
+    </delete>
+</mapper>
